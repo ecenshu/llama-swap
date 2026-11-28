@@ -1,0 +1,12 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Inkling-2-Mini-UD-IQ3_XXS",
+      "object": "model",
+      "created": 1795829341,
+      "owned_by": "flyx",
+      "max_model_len": 524288
+    }
+  ]
+}

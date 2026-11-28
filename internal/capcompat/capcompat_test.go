@@ -567,6 +567,24 @@ func TestCapcompat_DetectFastFlowLMWithoutContext(t *testing.T) {
 	assert.Len(t, up.hits, 1, "only /v1/models is needed")
 }
 
+func TestCapcompat_DetectFlyx(t *testing.T) {
+	up := newUpstream(t, map[string][]byte{
+		"/v1/models": fixture(t, "flyx", "v1_models.json"),
+	})
+
+	info, err := Detect(context.Background(), up.client(t), "Inkling-2-Mini-UD-IQ3_XXS")
+	require.NoError(t, err)
+
+	assert.Equal(t, hint.Flyx, info.Upstream)
+	assert.True(t, info.Upstream.Known())
+	assert.Equal(t, 524288, info.Capabilities.Context)
+	assert.Equal(t, []string{"text"}, info.Capabilities.In)
+	assert.Equal(t, []string{"text"}, info.Capabilities.Out)
+	assert.False(t, info.Capabilities.Tools, "flyx exposes nothing about tool support in /v1/models")
+	assert.Len(t, up.hits, 1, "only /v1/models is needed")
+	require.NoError(t, info.Capabilities.Validate())
+}
+
 func TestCapcompat_DetectYamz(t *testing.T) {
 	up := newUpstream(t, map[string][]byte{
 		"/v1/models": fixture(t, "yamz", "v1_models.json"),

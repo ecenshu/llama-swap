@@ -83,6 +83,7 @@ func TestUsage_ExtractorFor(t *testing.T) {
 		{hint.Halogen, halogenExtractor{}},
 		{hint.Hipfire, hipfireExtractor{}},
 		{hint.FastFlowLM, fastFlowLMExtractor{}},
+		{hint.Flyx, flyxExtractor{}},
 		{hint.LlamaSwap, autoExtractor{}},
 		{hint.Unknown, autoExtractor{}},
 	}
