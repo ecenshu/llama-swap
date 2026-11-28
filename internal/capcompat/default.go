@@ -34,6 +34,7 @@ var ownerUpstreams = map[string]hint.Upstream{
 	"yamz":      hint.Kyojin,
 	"radiance":  hint.Radiance,
 	"gufo":      hint.Gufo,
+	"flyx":     hint.Flyx,
 }
 
 func (defaultProber) Upstream(models ModelsResponse) hint.Upstream {

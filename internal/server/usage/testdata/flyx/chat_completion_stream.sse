@@ -1,0 +1,9 @@
+data: {"id":"chatcmpl-rczNSB6hJuYNNSAaT5LbbjLA","object":"chat.completion.chunk","created":1795829382,"model":"Inkling-2-Mini-UD-IQ3_XXS","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-rczNSB6hJuYNNSAaT5LbbjLA","object":"chat.completion.chunk","created":1795829382,"model":"Inkling-2-Mini-UD-IQ3_XXS","choices":[{"index":0,"delta":{"reasoning_content":"The user just"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-rczNSB6hJuYNNSAaT5LbbjLA","object":"chat.completion.chunk","created":1795829382,"model":"Inkling-2-Mini-UD-IQ3_XXS","choices":[{"index":0,"delta":{},"finish_reason":"length"}]}
+
+data: {"id":"chatcmpl-rczNSB6hJuYNNSAaT5LbbjLA","object":"chat.completion.chunk","created":1795829382,"model":"Inkling-2-Mini-UD-IQ3_XXS","choices":[],"usage":{"prompt_tokens":16,"completion_tokens":5,"total_tokens":21,"prompt_tokens_details":{"cached_tokens":0}}}
+
+data: [DONE]

@@ -1,0 +1,25 @@
+{
+  "id": "chatcmpl-JvcBPMy0V2nfWnbqvi2hD57L",
+  "object": "chat.completion",
+  "created": 1795829373,
+  "model": "Inkling-2-Mini-UD-IQ3_XXS",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "The user just"
+      },
+      "finish_reason": "length"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 16,
+    "completion_tokens": 5,
+    "total_tokens": 21,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

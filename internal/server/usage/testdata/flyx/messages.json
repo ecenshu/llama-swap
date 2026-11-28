@@ -1,0 +1,21 @@
+{
+  "id": "msg_yerJPDyFZHM1uWblKBn1cux7",
+  "type": "message",
+  "role": "assistant",
+  "model": "Inkling-2-Mini-UD-IQ3_XXS",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "The user just",
+      "signature": ""
+    }
+  ],
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 5
+  }
+}
