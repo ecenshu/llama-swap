@@ -17,7 +17,7 @@ const RedactedPlaceholder = "[REDACTED]"
 // RedactedPlaceholder. This covers the structured secrets: apiKeys,
 // peers.<id>.apiKey, and any macro or metadata key named like a credential.
 var secretKeyHints = []string{
-	"apikey", "api_key", "token", "secret", "password", "passwd", "credential", "bearer",
+	"apikey", "api_key", "token", "secret", "password", "passwd", "credential", "bearer", "detectionheaders",
 }
 
 // secretKeyNames are mapping keys that hold secrets but are too generic to
