@@ -185,6 +185,11 @@ type ModelConfig struct {
 	// Compatibility settings for upstream applications.
 	Compat CompatConfig `yaml:"compat"`
 
+	// DetectionHeaders are extra headers sent with every upstream detection
+	// request (capcompat.Detect), e.g. an API key for a key-protected
+	// upstream. Values are redacted from the effective-config dump.
+	DetectionHeaders map[string]string `yaml:"detectionHeaders"`
+
 	// Capabilities defines what modalities and features the model supports.
 	Capabilities ModelCapConfig `yaml:"capabilities"`
 

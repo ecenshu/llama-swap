@@ -22,6 +22,8 @@ models:
     env:
       - "HF_TOKEN=hf_BBBBBBBBBBBBBBBBBBBBBBBB"
       - "CUDA_VISIBLE_DEVICES=1"
+    detectionHeaders:
+      Authorization: "Bearer sk-detectionheadersecret123456"
 peers:
   upstream1:
     proxy: "http://10.0.0.5:8080"
@@ -50,6 +52,7 @@ func TestConfig_RedactedYAML_RemovesEveryCredential(t *testing.T) {
 		"hf_AAAAAAAAAAAAAAAAAAAAAAAA",
 		"hf_BBBBBBBBBBBBBBBBBBBBBBBB",
 		"peer-shared-secret",
+		"sk-detectionheadersecret123456",
 	} {
 		if strings.Contains(out, leak) {
 			t.Errorf("redacted config still contains secret %q:\n%s", leak, out)

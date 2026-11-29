@@ -608,6 +608,14 @@
                         "default": false,
                         "description": "Open a new upstream connection for every request instead of reusing idle ones. Works around upstreams that close a connection they advertised as keep-alive, such as llama-server after a streamed response (#1205). When true, timeouts.idleConn has no effect."
                     },
+                    "detectionHeaders": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "default": {},
+                        "description": "Extra headers sent with every upstream detection request (capcompat.Detect), e.g. an API key for a key-protected upstream. Values are redacted from the effective-config dump."
+                    },
                     "compat": {
                         "type": "object",
                         "properties": {

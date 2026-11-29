@@ -3,6 +3,7 @@ package process
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"errors"
 	"fmt"
 	"io"
@@ -874,5 +875,52 @@ func TestProcessCommand_ConcurrentRunStop(t *testing.T) {
 				p.Stop(testStopTimeout) //nolint: errcheck
 			}
 		}
+	}
+}
+
+// TestProcessCommand_BasicAuthRewrittenToBearer drives the full proxy path:
+// the browser logs in with Basic auth (the password field carries the API key),
+// and the proxy must rewrite it to a Bearer token before forwarding, because
+// upstreams expect Bearer or x-api-key.
+func TestProcessCommand_BasicAuthRewrittenToBearer(t *testing.T) {
+	skipIfNoSimpleResponder(t)
+
+	var gotAuth string
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/health" {
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+		gotAuth = r.Header.Get("Authorization")
+		w.Header().Set("Content-Type", "application/json")
+		w.Write([]byte(`{"ok":true}`))
+	}))
+	t.Cleanup(upstream.Close)
+
+	cmd, _ := simpleResponderCmd(t, "-silent")
+	p := newProcessCommand(t, config.ModelConfig{
+		Cmd:                cmd,
+		Proxy:              upstream.URL,
+		CheckEndpoint:      "/health",
+		HealthCheckTimeout: 10,
+	})
+	t.Cleanup(func() { p.Stop(testStopTimeout) })
+
+	_ = runAsync(t, p)
+
+	front := httptest.NewServer(p)
+	t.Cleanup(front.Close)
+
+	req, _ := http.NewRequest("POST", front.URL+"/v1/chat/completions", strings.NewReader(`{}`))
+	req.Header.Set("Authorization", "Basic "+base64.StdEncoding.EncodeToString([]byte("user:secret-key")))
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatalf("request: %v", err)
+	}
+	resp.Body.Close()
+
+	if gotAuth != "Bearer secret-key" {
+		t.Errorf("upstream saw Authorization %q, want Bearer secret-key", gotAuth)
 	}
 }

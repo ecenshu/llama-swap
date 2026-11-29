@@ -497,6 +497,37 @@ func (p *ProcessCommand) doStart(startCtx context.Context, healthCheckTimeout ti
 		IdleConnTimeout:       time.Duration(p.config.Timeouts.IdleConn) * time.Second,
 		DisableKeepAlives:     p.config.DisableKeepAlives,
 	}
+	// The browser logs in with Basic auth (the password field carries the API
+	// key). Upstreams expect Bearer or x-api-key, so rewrite the header before
+	// forwarding. Bearer and x-api-key requests are passed through unchanged.
+	// NewSingleHostReverseProxy sets the deprecated Director; it must be
+	// cleared before Rewrite can be used.
+	reverseProxy.Director = nil
+	reverseProxy.Rewrite = func(preq *httputil.ProxyRequest) {
+		// Preserve the client-sent forwarding headers, which the Rewrite
+		// path strips by default (the deprecated Director path kept them).
+		for _, name := range []string{"Forwarded", "X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto"} {
+			if values := preq.In.Header[name]; len(values) > 0 {
+				preq.Out.Header[name] = values
+			}
+		}
+		preq.SetURL(proxyURL)
+		preq.Out.Host = preq.In.Host
+		auth := preq.Out.Header.Get("Authorization")
+		if auth == "" {
+			return
+		}
+		scheme, _, ok := strings.Cut(auth, " ")
+		if !ok || !strings.EqualFold(scheme, "basic") {
+			return
+		}
+		key := swaputil.ExtractAPIKey(preq.In)
+		if key == "" {
+			return
+		}
+		preq.Out.Header.Set("Authorization", "Bearer "+key)
+	}
+
 	reverseProxy.ErrorHandler = newProxyErrorHandler(p.id, p.proxyLogger)
 	reverseProxy.ModifyResponse = func(resp *http.Response) error {
 		// Upstreams such as llama-server set their own CORS headers, and
@@ -893,6 +924,9 @@ func (p *ProcessCommand) detectUpstream(ctx context.Context, retry bool) {
 		return
 	}
 	client := capcompat.NewClient(base, p.config.Timeouts, p.proxyLogger)
+	for key, value := range p.config.DetectionHeaders {
+		client.SetHeader(key, value)
+	}
 	name := capcompat.UpstreamModelName(p.id, p.config)
 
 	var info capcompat.Info

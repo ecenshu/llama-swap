@@ -3,8 +3,8 @@ title: Model capabilities and model listings
 summary: Advertise images, tools and context length in /v1/models, automatically or by hand.
 category: guides
 tags: [capabilities, voices, speech, models, tools, vision, context, autodetect, embeddings, reranker, llama-server, vllm, halogen, playground, decisions]
-config_keys: [models.*.capabilities, models.*.capabilities.disableAuto, models.*.capabilities.voices, models.*.capabilities.embeddings, models.*.capabilities.reranker, models.*.metadata, store.path]
-updated: 2026-11-10
+config_keys: [models.*.detectionHeaders, models.*.capabilities, models.*.capabilities.disableAuto, models.*.capabilities.voices, models.*.capabilities.embeddings, models.*.capabilities.reranker, models.*.metadata, store.path]
+updated: 2026-11-28
 ---
 
 # Model capabilities and model listings
@@ -88,6 +88,20 @@ curl -s localhost:PORT/v1/models | jq -r '.data[0].owned_by'
 Servers reporting anything else are left alone, including image, speech and
 transcription servers, which have no capability surface to read. A llama.cpp
 fork that keeps the upstream API reports `llamacpp` and is read the same way.
+
+## Sending headers with detection requests
+
+Detection asks the upstream server what it supports, and a key-protected upstream answers 401 without the right header. `detectionHeaders` adds headers to every detection request:
+
+```yaml
+models:
+  key-protected-model:
+    cmd: llama-server -m model.gguf --api-key ${env.MY_KEY} --port ${PORT}
+    detectionHeaders:
+      Authorization: "Bearer ${env.MY_KEY}"
+```
+
+Without this, detection fails and the upstream is reported as unknown, so token rates are not shown in the activity panels. Values are redacted from the effective-config dump.
 
 ## Setting capabilities by hand
 

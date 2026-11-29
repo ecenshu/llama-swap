@@ -597,6 +597,14 @@ models:
     #   no effect for this model
     disableKeepAlives: false
 
+    # detectionHeaders: extra headers sent with every upstream detection
+    # request (capcompat.Detect), e.g. an API key for a key-protected upstream.
+    # Without these, detection fails with a 401 and the upstream is reported as
+    # unknown, so token rates are not shown. Values are redacted from the
+    # effective-config dump.
+    # detectionHeaders:
+    #   Authorization: "Bearer ${env.MY_KEY}"
+
     # capabilities: defines what the model accepts for input, output and other metadata
     # - optional; omitted or all-zero means no capabilities
     # - used in v1/models to inform clients what the model can do
