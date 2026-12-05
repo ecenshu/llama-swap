@@ -32,6 +32,7 @@ var ownerUpstreams = map[string]hint.Upstream{
 	"vllm":     hint.VLLM,
 	"yamz":     hint.Kyojin,
 	"radiance": hint.Radiance,
+	"gufo":     hint.Gufo,
 	"flyx":     hint.Flyx,
 }
 
